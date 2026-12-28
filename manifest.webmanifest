@@ -1,0 +1,86 @@
+{
+  "name": "Mellow",
+  "short_name": "Mellow",
+  "description": "Dein Tag, deine Rituals, dein Garten.",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F6E4D3",
+  "theme_color": "#2B1D22",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "categories": [
+    "lifestyle",
+    "health",
+    "productivity"
+  ],
+  "shortcuts": [
+    {
+      "name": "Neuer Termin",
+      "short_name": "Termin",
+      "url": "./?neu=termin",
+      "icons": [
+        {
+          "src": "icons/kurz-termin.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Wasser eintragen",
+      "short_name": "Wasser",
+      "url": "./?neu=wasser",
+      "icons": [
+        {
+          "src": "icons/kurz-wasser.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Tagebuch schreiben",
+      "short_name": "Tagebuch",
+      "url": "./?neu=tagebuch",
+      "icons": [
+        {
+          "src": "icons/kurz-tagebuch.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Barcode scannen",
+      "short_name": "Barcode",
+      "url": "./?neu=barcode",
+      "icons": [
+        {
+          "src": "icons/kurz-barcode.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}
