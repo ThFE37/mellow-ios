@@ -2,6 +2,6 @@
 // Zwischen die Anführungszeichen, ohne Schrägstrich am Ende. Leer lassen, was es noch nicht gibt.
 // Nur gerade Striche ' verwenden, keine „ “ (am besten mit dem Editor oder direkt bei GitHub bearbeiten).
 window.MELLOW_ADRESSEN = {
-  kalender: '', // z. B. https://mellow-kalender.DEINNAME.workers.dev
-  sync: ''      // z. B. https://mellow-sync.DEINNAME.workers.dev
+  kalender: 'https://mellow-kalender.mellowapp.workers.dev',
+  sync: 'https://mellow-sync.mellowapp.workers.dev'
 };
