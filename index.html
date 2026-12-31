@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
-<meta name="mellow-build" content="202612301629">
+<meta name="mellow-build" content="202612311411">
 <script>(function(){try{var d=document.documentElement,mt=navigator.maxTouchPoints||0,coarse=window.matchMedia&&matchMedia('(pointer: coarse)').matches;if(mt>0||coarse)d.classList.add('touch');if((mt>1&&Math.min(screen.width,screen.height)>=700)||/iPad/.test(navigator.userAgent))d.classList.add('tablet');}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -390,6 +390,19 @@ button.farm-row:disabled{cursor:default}
 
 @media (max-height: 480px) and (orientation: landscape){.fc-box{gap:10px!important;max-width:560px!important}.fc-box img[width]{width:84px;height:84px}.fc-box:has(#fc-time){display:grid!important;grid-template-columns:auto 1fr;column-gap:28px!important;align-content:center;align-items:center;justify-items:center;padding:0!important}.fc-ring{grid-column:1;grid-row:1/5;width:min(210px,62vh)!important}.fc-box:has(#fc-time)>:not(.fc-ring){grid-column:2}#fc-time{font-size:40px!important}.fc-box:has(.gz-done){display:grid!important;grid-template-columns:auto 1fr;column-gap:28px!important;align-content:center;align-items:center;justify-items:center;padding:0!important}.gz-done{grid-column:1;grid-row:1/4;width:min(230px,66vh)!important}.fc-box:has(.gz-done)>:not(.gz-done){grid-column:2}.lz-box{display:grid!important;grid-template-columns:auto auto;column-gap:44px!important;row-gap:10px!important;align-content:center!important;justify-content:center!important;align-items:center;justify-items:center;padding:12px 24px!important}.lz-sz{grid-column:1;grid-row:1/5;width:min(340px,42vw,96vh)!important}.lz-box>:not(.lz-sz){grid-column:2}}
 @media (max-width: 350px){#ab-page [aria-label="Wie war dein Tag?"] button{font-size:9.5px!important}}
+
+@keyframes nt-in{from{clip-path:circle(18px at var(--nt-at));opacity:.4}40%{opacity:1}to{clip-path:circle(150% at var(--nt-at))}}
+@keyframes nt-out{from{clip-path:circle(120% at var(--nt-at))}to{clip-path:circle(14px at var(--nt-at));opacity:0}}
+.nt-page{animation:nt-in .48s cubic-bezier(.3,.75,.25,1) backwards}.nt-page.nt-out{animation:nt-out .28s cubic-bezier(.5,0,.7,.4) forwards;pointer-events:none}
+@keyframes nt-row{from{opacity:.2;transform:translateY(-10px)}to{opacity:1;transform:none}}
+.nt-row{display:flex;align-items:flex-start;gap:4px}.nt-new{animation:nt-row .28s cubic-bezier(.2,.8,.3,1)}
+.nt-tab{transition:background-color .18s ease,color .18s ease}
+.nt-fill{transform:scale(0);transform-origin:12px 12px;transition:transform .28s cubic-bezier(.3,1.5,.5,1)}
+.nt-tick{stroke-dasharray:16;stroke-dashoffset:16;transition:stroke-dashoffset .24s ease .1s}
+.nt-line{background:linear-gradient(currentColor,currentColor) 0 58%/0 1.5px no-repeat;transition:background-size .34s ease,opacity .3s ease}
+.nt-done .nt-fill{transform:scale(1)}.nt-done .nt-tick{stroke-dashoffset:0}.nt-done .nt-line{background-size:100% 1.5px;opacity:.55}
+@media (prefers-reduced-motion: reduce){.nt-page,.nt-page.nt-out,.nt-new{animation:none!important}.nt-page.nt-out{opacity:0}.nt-fill,.nt-tick,.nt-line{transition:none!important}}
+@media (max-height: 480px) and (orientation: landscape){.nt-page{padding-top:4px!important}}
 @supports (-webkit-touch-callout: none){@media (display-mode: standalone){html,body{height:100vh}.tablet #stage,.touch #stage{height:100vh!important}}}
 </style>
 <script type="text/x-template" id="dc-template">
@@ -636,8 +649,16 @@ button.farm-row:disabled{cursor:default}
     <sc-if value="{{ isKalender }}" hint-placeholder-val="{{ false }}">
       <div class="page-in" style="display: flex; flex-direction: column; gap: 12px">
         <div style="padding: 0 4px 0 6px; display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 10px">
-          <div style="display: flex; flex-direction: column; gap: 2px">
+          <div style="flex-basis: 100%; display: flex; align-items: center; justify-content: space-between; margin-bottom: -4px">
             <span style="font-size: 15px; font-weight: 500; color: {{ t.sec }}">Kalender {{ calYear }}</span>
+            <button id="nt-btn" class="glass press" onClick="{{ ntOpen }}" aria-label="{{ ntBtnAria }}" style="position: relative; min-height: 38px; padding: 0 13px 0 11px; border-radius: 99px; display: flex; align-items: center; gap: 7px; color: {{ t.ink }}; font-size: 14px; font-weight: 700">
+              <span aria-hidden="true" style="position: absolute; inset: -3px 0"></span>
+              <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5l1.6 1.6L8.5 5"></path><path d="M4 15.5l1.6 1.6L8.5 14"></path><path d="M12.5 7H20M12.5 16H20"></path></svg>
+              Notizen
+              <sc-if value="{{ ntHasBadge }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" class="tint" style="min-width: 20px; height: 20px; box-sizing: border-box; padding: 0 6px; border-radius: 99px; background-color: {{ t.tile }}; color: {{ t.acc }}; font-size: 12px; font-weight: 700; line-height: 20px; text-align: center; font-variant-numeric: tabular-nums">{{ ntBadge }}</span></sc-if>
+            </button>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 2px">
             <h1 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 36px; line-height: 1.1">{{ calMonth }}</h1>
           </div>
           <div style="display: flex; gap: 8px">
@@ -1456,6 +1477,37 @@ button.farm-row:disabled{cursor:default}
     </div>
   </sc-if>
 
+  <sc-if value="{{ ntShow }}" hint-placeholder-val="{{ false }}">
+    <div class="{{ ntCls }}" role="dialog" aria-modal="true" aria-label="Notizen" style="--nt-at: {{ ntAt }}; position: absolute; inset: 0; z-index: 9; background: linear-gradient({{ t.sheet }}, {{ t.sheet }}), {{ t.bg }}; color: {{ t.dInk }}; display: flex; flex-direction: column; align-items: center; padding-top: calc(12px + env(safe-area-inset-top))">
+      <div style="width: 100%; max-width: 620px; box-sizing: border-box; padding: 0 22px 12px; display: flex; flex-direction: column; gap: 12px; flex-shrink: 0">
+        <div style="display: flex; align-items: center; justify-content: space-between; min-height: 44px"><h1 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 600; font-size: 30px; line-height: 1.15">Notizen</h1><button onClick="{{ ntClose }}" style="min-height: 44px; padding: 0 4px; border: 0; background: none; color: {{ t.dInk }}; font-size: 16px; font-weight: 700">Fertig</button></div>
+        <div role="group" aria-label="Liste wählen" style="padding: 4px; border-radius: 99px; background: {{ t.dA12 }}; display: grid; grid-template-columns: 1fr 1fr; gap: 4px"><sc-for list="{{ ntTabs }}" as="v" hint-placeholder-count="2"><button class="nt-tab" onClick="{{ v.pick }}" aria-pressed="{{ v.on }}" style="min-height: 44px; border: 0; border-radius: 99px; background-color: {{ v.bg }}; color: {{ v.fg }}; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 7px">{{ v.label }}<sc-if value="{{ v.has }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; opacity: .75; font-variant-numeric: tabular-nums">{{ v.count }}</span></sc-if></button></sc-for></div>
+        <div style="position: relative"><input id="nt-in" class="fld" type="text" maxlength="2000" autocomplete="off" autocapitalize="sentences" enterkeyhint="enter" aria-label="{{ ntInAria }}" placeholder="{{ ntPh }}" value="{{ ntDraft }}" onChange="{{ onNtDraft }}" onKeyDown="{{ ntKey }}" onPaste="{{ ntPaste }}" style="width: 100%; height: 54px; box-sizing: border-box; padding: 0 60px 0 18px; font-size: 17px; background: {{ t.sheetHi }}; color: {{ t.dInk }}"><button class="press tint" onClick="{{ ntPlus }}" aria-label="Hinzufügen" style="position: absolute; right: 5px; top: 5px; width: 44px; height: 44px; border: 0; border-radius: 50%; background-color: {{ t.tile }}; color: {{ t.acc }}; opacity: {{ ntPlusOp }}; display: flex; align-items: center; justify-content: center; transition: opacity .2s ease"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></button></div>
+      </div>
+      <div class="nt-scroll" style="flex: 1; min-height: 0; width: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; display: flex; flex-direction: column; align-items: center">
+        <div style="width: 100%; max-width: 620px; box-sizing: border-box; padding: 0 22px calc(84px + max(env(safe-area-inset-bottom),var(--sab,0px)) + var(--kb,0px))">
+          <div role="list" aria-label="Offen"><sc-for list="{{ ntRows }}" as="n" hint-placeholder-count="2">
+            <div class="{{ n.cls }}" role="listitem" style="border-bottom: 1px solid {{ t.dA12 }}">
+              <button data-nobox="1" onClick="{{ n.check }}" aria-pressed="{{ n.pressed }}" aria-label="{{ n.checkAria }}" style="flex-shrink: 0; width: 44px; height: 48px; margin-left: -10px; padding: 0; border: 0; background: none; color: {{ t.dInk }}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.8" opacity=".45"></circle><circle class="nt-fill" cx="12" cy="12" r="10.9" fill="{{ t.tile }}"></circle><path class="nt-tick" d="M7.4 12.4l3.1 3.1 6.2-6.6" stroke="{{ t.acc }}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+              <sc-if value="{{ n.isText }}" hint-placeholder-val="{{ true }}"><button class="nt-text" onClick="{{ n.edit }}" aria-label="{{ n.editAria }}" style="flex: 1; min-width: 0; min-height: 48px; padding: 12px 0; border: 0; background: none; text-align: left; font-size: 17px; font-weight: 500; line-height: 1.4; color: {{ t.dInk }}; overflow-wrap: anywhere"><span class="nt-line">{{ n.text }}</span></button></sc-if>
+              <sc-if value="{{ n.isEdit }}" hint-placeholder-val="{{ false }}"><textarea id="nt-ed" rows="1" maxlength="2000" enterkeyhint="done" aria-label="Text ändern" value="{{ n.val }}" onChange="{{ n.onVal }}" onKeyDown="{{ n.onKey }}" onBlur="{{ n.onBlur }}" style="flex: 1; min-width: 0; display: block; box-sizing: border-box; padding: 12px 0; margin: 0; border: 0; border-radius: 0; outline: none; resize: none; overflow: hidden; background: none; font: inherit; font-size: 17px; font-weight: 500; line-height: 1.4; color: {{ t.dInk }}; box-shadow: inset 0 -2px 0 {{ t.dInk }}"></textarea></sc-if>
+              <button onClick="{{ n.del }}" aria-label="{{ n.delAria }}" style="flex-shrink: 0; width: 44px; height: 48px; margin-right: -12px; padding: 0; border: 0; background: none; color: {{ t.dSec }}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+            </div></sc-for></div>
+          <sc-if value="{{ ntEmpty }}" hint-placeholder-val="{{ true }}"><div class="fade-in" style="padding: 44px 20px; text-align: center; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Bodoni Moda', serif; font-weight: 600; font-size: 21px">{{ ntEmptyT }}</span><sc-if value="{{ ntEmptyHas }}" hint-placeholder-val="{{ true }}"><span style="font-size: 15px; line-height: 1.45; color: {{ t.dSec }}; text-wrap: balance">{{ ntEmptyS }}</span></sc-if></div></sc-if>
+          <sc-if value="{{ ntHasDone }}" hint-placeholder-val="{{ false }}">
+            <div style="margin-top: 22px; display: flex; align-items: center; justify-content: space-between; min-height: 44px"><span style="font-size: 14px; font-weight: 700; color: {{ t.dSec }}; font-variant-numeric: tabular-nums">{{ ntDoneLabel }}</span><button class="press" onClick="{{ ntClear }}" style="min-height: 40px; padding: 0 16px; border: 0; border-radius: 99px; background: {{ t.dA12 }}; color: {{ t.dInk }}; font-size: 14px; font-weight: 700">Alle löschen</button></div>
+            <div role="list" aria-label="Erledigt"><sc-for list="{{ ntDone }}" as="n" hint-placeholder-count="2">
+            <div class="{{ n.cls }}" role="listitem" style="border-bottom: 1px solid {{ t.dA12 }}">
+              <button data-nobox="1" onClick="{{ n.check }}" aria-pressed="{{ n.pressed }}" aria-label="{{ n.checkAria }}" style="flex-shrink: 0; width: 44px; height: 48px; margin-left: -10px; padding: 0; border: 0; background: none; color: {{ t.dInk }}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.8" opacity=".45"></circle><circle class="nt-fill" cx="12" cy="12" r="10.9" fill="{{ t.tile }}"></circle><path class="nt-tick" d="M7.4 12.4l3.1 3.1 6.2-6.6" stroke="{{ t.acc }}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+              <sc-if value="{{ n.isText }}" hint-placeholder-val="{{ true }}"><button class="nt-text" onClick="{{ n.edit }}" aria-label="{{ n.editAria }}" style="flex: 1; min-width: 0; min-height: 48px; padding: 12px 0; border: 0; background: none; text-align: left; font-size: 17px; font-weight: 500; line-height: 1.4; color: {{ t.dInk }}; overflow-wrap: anywhere"><span class="nt-line">{{ n.text }}</span></button></sc-if>
+              <sc-if value="{{ n.isEdit }}" hint-placeholder-val="{{ false }}"><textarea id="nt-ed" rows="1" maxlength="2000" enterkeyhint="done" aria-label="Text ändern" value="{{ n.val }}" onChange="{{ n.onVal }}" onKeyDown="{{ n.onKey }}" onBlur="{{ n.onBlur }}" style="flex: 1; min-width: 0; display: block; box-sizing: border-box; padding: 12px 0; margin: 0; border: 0; border-radius: 0; outline: none; resize: none; overflow: hidden; background: none; font: inherit; font-size: 17px; font-weight: 500; line-height: 1.4; color: {{ t.dInk }}; box-shadow: inset 0 -2px 0 {{ t.dInk }}"></textarea></sc-if>
+              <button onClick="{{ n.del }}" aria-label="{{ n.delAria }}" style="flex-shrink: 0; width: 44px; height: 48px; margin-right: -12px; padding: 0; border: 0; background: none; color: {{ t.dSec }}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+            </div></sc-for></div>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+  </sc-if>
   <sc-if value="{{ fcOn }}" hint-placeholder-val="{{ false }}">
     <div class="fade-in tint" role="dialog" aria-label="Fokuszeit" style="position: absolute; inset: 0; z-index: 9; overflow-y: auto; background-color: {{ t.tile }}; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; padding: calc(14px + env(safe-area-inset-top)) 22px calc(24px + max(env(safe-area-inset-bottom),var(--sab,0px)))">
       <div style="align-self: stretch; display: flex; justify-content: flex-end"><button onClick="{{ fcClose }}" style="min-height: 44px; padding: 0 4px; border: 0; background: none; color: #FFFFFF; font-size: 16px; font-weight: 700">Schließen</button></div>
@@ -1754,7 +1806,7 @@ button.farm-row:disabled{cursor:default}
         </div>
         <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 6px">
           <button onClick="{{ resetSettings }}" style="min-height: 44px; padding: 0 16px; border: 0; background: none; font-size: 14px; font-weight: 600; color: {{ t.dSec }}; text-decoration: underline; text-underline-offset: 3px">{{ resetLabel }}</button>
-          <span style="font-size: 12px; color: {{ t.dSec }}; text-align: center">Mellow · Deine Daten bleiben auf deinen Geräten. Mit Sync nur verschlüsselt.<br>Version für iPhone, Stand 30.12., 16:29 Uhr</span>
+          <span style="font-size: 12px; color: {{ t.dSec }}; text-align: center">Mellow · Deine Daten bleiben auf deinen Geräten. Mit Sync nur verschlüsselt.<br>Version für iPhone, Stand 31.12., 14:11 Uhr</span>
         </div>
       </div>
     </div>
@@ -3821,7 +3873,7 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
       if (n.nodeType !== 1) return;
       const tag = n.localName;
       if (tag === 'sc-if') { const m = n.getAttribute('value').match(WHOLE); if (get(v, m[1])) out.push(h(React.Fragment, { key }, kids(n, v, key))); return; }
-      if (tag === 'sc-for') { const m = n.getAttribute('list').match(WHOLE); const as = n.getAttribute('as'); (get(v, m[1]) || []).forEach((it, i) => out.push(h(React.Fragment, { key: key + ':' + i }, kids(n, Object.assign({}, v, { [as]: it, $index: i }), key + ':' + i)))); return; }
+      if (tag === 'sc-for') { const m = n.getAttribute('list').match(WHOLE); const as = n.getAttribute('as'); (get(v, m[1]) || []).forEach((it, i) => { const ik = key + ':' + (it && it.$k ? '$' + it.$k : i); out.push(h(React.Fragment, { key: ik }, kids(n, Object.assign({}, v, { [as]: it, $index: i }), ik))); }); return; }
       const props = { key };
       for (const a of n.attributes) {
         let name = a.name; if (name.startsWith('hint-')) continue;
@@ -3888,7 +3940,7 @@ class Component extends DCLogic {
     sleepToday: null, sleepDraft: null, sleepRewards: 0, sleepNightRewarded: false, plantOver: {}, scan: false, food: null, foodErr: '', scanIdx: 0,
     bud: 'closed', budShuffle: 0, plants: 14, gardenOpen: false,
     bloom: Component.bInit(), bloomOpen: false, bloomClosing: false, bView: 'day', bRef: '', bHerb: false, bScrolled: false, bReveal: 0,
-    kw: Component.kwDefault(), setup: null, ab: null, vor: {}, abDone: '', lastBackup: null, backupSnooze: null, tr: null, trInfo: null, kwList: false, kwCurB: 0, journal: {}, jrSeen: '', jrKeep: {}, jrArch: false, focus: [], vor: {}, abDone: '', moodSet: false, fcOn: false, fcRun: null, fcDone: null, fcSub: null, fcMin: 25, jyYear: null, dwOpen: null, kwOpen: false, kwSel: null,
+    kw: Component.kwDefault(), setup: null, ab: null, vor: {}, abDone: '', lastBackup: null, backupSnooze: null, tr: null, trInfo: null, kwList: false, kwCurB: 0, journal: {}, jrSeen: '', jrKeep: {}, jrArch: false, notiz: [], ntOn: null, ntTab: 'n', ntDraft: '', ntEdit: null, ntHold: {}, ntAt: '', focus: [], vor: {}, abDone: '', moodSet: false, fcOn: false, fcRun: null, fcDone: null, fcSub: null, fcMin: 25, jyYear: null, dwOpen: null, kwOpen: false, kwSel: null,
      reward: null, ritualBonus: false,
     meals: [{ id: 1, meal: 'Frühstück', name: 'Haferflocken mit Joghurt', grams: 150, kcal100: 180, p100: 8, c100: 25, f100: 5 }],
     hw: Component.homework().map((h, i) => ({ id: 'h' + i, ...h, done: false })), hwAdd: null,
@@ -3919,7 +3971,7 @@ class Component extends DCLogic {
 
   static saveKeys() { return ['rituals', 'waterGoal', 'glassMl', 'sleepGoal', 'nightMode', 'nutri', 'pick', 'introFull', 'sleepSuggest', 'areas', 'home', 'lastBackup', 'backupSnooze']; }
   // Alles, was sie einträgt, bleibt auf dem Gerät: Rituals-Haken, Wasser, Termine, Schlaf, Essen, Stimmung, Garten
-  static dataKeys() { return ['hw', 'history', 'histDay', 'since', 'done', 'waterLog', 'events', 'sleepLog', 'sleepToday', 'sleepRewards', 'sleepNightRewarded', 'mood', 'plants', 'plantOver', 'meals', 'exams', 'bud', 'budShuffle', 'ritualBonus', 'waterWatered', 'mins', 'sugDone', 'welcomed', 'bdayShown', 'winterSeen', 'tt', 'subjects', 'grades', 'holidays', 'sample', 'school2', 'kw', 'journal', 'jrSeen', 'jrKeep', 'bloom', 'focus', 'moodSet', 'vor', 'abDone']; }
+  static dataKeys() { return ['hw', 'history', 'histDay', 'since', 'done', 'waterLog', 'events', 'sleepLog', 'sleepToday', 'sleepRewards', 'sleepNightRewarded', 'mood', 'plants', 'plantOver', 'meals', 'exams', 'bud', 'budShuffle', 'ritualBonus', 'waterWatered', 'mins', 'sugDone', 'welcomed', 'bdayShown', 'winterSeen', 'tt', 'subjects', 'grades', 'holidays', 'sample', 'school2', 'kw', 'journal', 'jrSeen', 'jrKeep', 'bloom', 'focus', 'moodSet', 'vor', 'abDone', 'notiz']; }
   // n Tage sind vergangen: Tageswerte zurücksetzen, Verlauf weiterschieben
   static dayGap(from) { const n = Math.round((Date.parse(Component.todayIso() + 'T12:00:00') - Date.parse(from + 'T12:00:00')) / 86400000); return n > 0 ? n : n < -1 ? n : 0; } // unter -1: Uhr ging falsch vor
   // ältester glaubwürdiger Tag: ältere Fassungen haben Werte von gestern mit dem heutigen Datum gespeichert
@@ -3977,6 +4029,7 @@ class Component extends DCLogic {
       if (Array.isArray(ok2.exams)) ok2.exams = ok2.exams.map((e, i) => (e.id ? e : { ...e, id: 'x' + i + 'm' }));
       delete ok2.farm;
       if ('focus' in ok2) ok2.focus = Component.fcFix(ok2.focus);
+      if ('notiz' in ok2) ok2.notiz = Component.ntFix(ok2.notiz);
       if ('vor' in ok2) ok2.vor = Component.vorFix(ok2.vor);
       if ('abDone' in ok2 && typeof ok2.abDone !== 'string') delete ok2.abDone;
       if ('bloom' in ok2) ok2.bloom = Component.bFix(ok2.bloom);
@@ -4016,7 +4069,8 @@ class Component extends DCLogic {
     this.onKey = (e) => {
       if (e.key !== 'Escape') return;
       const st = this.state;
-      if (st.ab) this.setState({ ab: null });
+      if (st.ntOn) this.ntClose();
+      else if (st.ab) this.setState({ ab: null });
       else if (st.fcOn) this.setState({ fcOn: false, fcDone: null });
       else if (st.reward) this.setState({ reward: null });
       else if (st.kwVal) this.setState({ kwVal: null });
@@ -4745,7 +4799,7 @@ class Component extends DCLogic {
     const today = Component.todayIso();
     this.setState({
       dataAsk: false, mood: 2, events: [], exams: [], hw: [], grades: [], holidays: [], sleepLog: [], sleepToday: null, waterLog: [], meals: [],
-      history: {}, since: today, histDay: today, mins: [0, 0, 0, 0, 0, 0, 0], sample: false, done: {}, plants: 0, plantOver: {}, sleepRewards: 0, bloom: Component.bInit(), kw: { ...st.kw, sessions: [], active: null }, journal: {}, jrKeep: {}, focus: [], vor: {}, abDone: '', moodSet: false,
+      history: {}, since: today, histDay: today, mins: [0, 0, 0, 0, 0, 0, 0], sample: false, done: {}, plants: 0, plantOver: {}, sleepRewards: 0, bloom: Component.bInit(), kw: { ...st.kw, sessions: [], active: null }, journal: {}, jrKeep: {}, notiz: [], focus: [], vor: {}, abDone: '', moodSet: false,
       rituals: st.rituals.map((r) => ({ ...r, hist: [0, 0, 0, 0, 0, 0], base: 0 })), gradesOpen: false
     });
     this.showToast(fromWelcome ? 'Alles leer. Leg los!' : st.sample ? 'Beispieldaten entfernt' : 'Alle Einträge gelöscht', { label: 'Rückgängig', fn: () => { this.setState(snap); if (abk) try { localStorage.setItem('mellowios:abend', abk); } catch (e) {} } });
@@ -4789,6 +4843,7 @@ class Component extends DCLogic {
       if (Array.isArray(patch.rituals) && !patch.rituals.length) delete patch.rituals;
       delete patch.farm;
       if ('focus' in patch) patch.focus = Component.fcFix(patch.focus);
+      if ('notiz' in patch) patch.notiz = Component.ntFix(patch.notiz);
       if ('vor' in patch) patch.vor = Component.vorFix(patch.vor);
       if ('bloom' in patch) patch.bloom = Component.bFix(patch.bloom);
       if ('kw' in patch) patch.kw = Component.kwFix(patch.kw);
@@ -7218,7 +7273,7 @@ class Component extends DCLogic {
     return {
       events: [], exams: [], hw: [], grades: [], holidays: [], sleepLog: [], sleepToday: null, waterLog: [], meals: [],
       history: {}, since: today, histDay: today, mins: [0, 0, 0, 0, 0, 0, 0], sample: false, done: {}, plants: 0, plantOver: {}, sleepRewards: 0,
-      bloom: Component.bInit(), kw: Component.kwDefault(), journal: {}, jrKeep: {}, focus: [], vor: {}, abDone: '', moodSet: false,
+      bloom: Component.bInit(), kw: Component.kwDefault(), journal: {}, jrKeep: {}, notiz: [], focus: [], vor: {}, abDone: '', moodSet: false,
       rituals: st.rituals.map((r) => ({ ...r, hist: [0, 0, 0, 0, 0, 0], base: 0 }))
     };
   }
@@ -7747,7 +7802,7 @@ class Component extends DCLogic {
   }
   // Karte auf der Heute-Seite
   bloomCardVals(t) {
-    const eS = this.state, eC = eS.ab || eS.fcOn || eS.breath ? t.tile : eS.scan ? '#121011' : eS.bloomOpen && !eS.bloomClosing ? (t.dark ? '#2A1F26' : t.bg) : t.b3;
+    const eS = this.state, eC = eS.ntOn === 'in' ? t.sheet : eS.ab || eS.fcOn || eS.breath ? t.tile : eS.scan ? '#121011' : eS.bloomOpen && !eS.bloomClosing ? (t.dark ? '#2A1F26' : t.bg) : t.b3;
     if (this.edgeCol !== eC && document.documentElement.classList.contains('touch')) { this.edgeCol = eC; document.documentElement.style.backgroundColor = eC; document.body.style.backgroundColor = eC; }
     const st = this.state, b = st.bloom || Component.bInit(), today = Component.todayIso(), { parts } = this.bToday(), n = this.bN(today, parts);
     const mon = Component.bMonday(today), it = Component.bWeekItems(b, mon), tx = b.days[today];
@@ -8047,9 +8102,10 @@ class Component extends DCLogic {
     const R = (remote && remote.e) || {}, out = {}, patch = {}, newMt = { ...mt };
     let push = !remote;
     // gelöschte Tagebuchnotizen beider Geräte (sonst kämen sie vom anderen Gerät zurück)
-    const dead = { ...((remote && remote.dead) || {}), ...(this.syncCfg.dead || {}) };
-    const cut = Date.now() - 400 * 86400000; Object.keys(dead).forEach((id) => { if (dead[id] < cut) delete dead[id]; });
-    if (JSON.stringify(dead) !== JSON.stringify((remote && remote.dead) || {})) push = true;
+    // Positiv = gelöscht am, negativ = wieder zurückgeholt am (Rückgängig, Sicherung geladen); das Neuere gilt
+    const marks = { ...((remote && remote.dead) || {}) }, mine = this.syncCfg.dead || {}; Object.keys(mine).forEach((id) => { if (!marks[id] || Math.abs(mine[id]) >= Math.abs(marks[id])) marks[id] = mine[id]; });
+    const cut = Date.now() - 400 * 86400000; const dead = {}; Object.keys(marks).forEach((id) => { if (Math.abs(marks[id]) < cut) delete marks[id]; else if (marks[id] > 0) dead[id] = marks[id]; });
+    if (JSON.stringify(marks) !== JSON.stringify((remote && remote.dead) || {})) push = true;
     const byDay = (a, b) => ({ ...(a || {}), ...(b || {}) });
     for (const k of Component.syncKeys()) {
       const L = { t: mt[k] || 0, v: st[k], d: today };
@@ -8061,6 +8117,7 @@ class Component extends DCLogic {
       let v = win.v;
       if (lose && lose.v && win.v && (k === 'history' || k === 'jrKeep')) v = byDay(lose.v, win.v);
       if (k === 'focus') { const m = new Map(); [...((lose && lose.v) || []), ...(win.v || [])].forEach((x) => { if (x && x.id && !dead[x.id]) m.set(x.id, x); }); v = Component.fcFix([...m.values()].sort((a, b) => (a.d + a.id < b.d + b.id ? -1 : 1))); }
+      if (k === 'notiz') v = Component.ntMerge(win.v, lose && lose.v, dead);
       if (k === 'journal' && (win.v || (lose && lose.v))) v = Component.syncJournal(win.v, lose && lose.v, dead);
       if (k === 'bloom' && lose && lose.v && win.v) v = { ...win.v, days: byDay(lose.v.days, win.v.days), special: byDay(lose.v.special, win.v.special), since: [lose.v.since, win.v.since].filter(Boolean).sort()[0] || win.v.since };
       if (k === 'sleepLog' && lose && Array.isArray(lose.v) && Array.isArray(win.v)) { const m = new Map(); lose.v.concat(win.v).forEach((x) => m.set(x && x.date ? x.date : JSON.stringify(x), x)); v = [...m.values()].sort((a, b) => String(a.date || '').localeCompare(String(b.date || ''))).slice(-60); }
@@ -8070,7 +8127,7 @@ class Component extends DCLogic {
       if (vs !== JSON.stringify(L.v)) { patch[k] = v; newMt[k] = t; }
       if (!r || vs !== JSON.stringify(r.v) || r.t !== t) push = true;
     }
-    return { out, patch, newMt, push, dead };
+    return { out, patch, newMt, push, dead: marks };
   }
   static syncJournal(a, b, dead) {
     const o = {};
@@ -8107,7 +8164,7 @@ class Component extends DCLogic {
         const m = this.syncMerge(remote);
         if (Object.keys(m.patch).length) {
           const p = { ...m.patch };
-          if (p.kw) p.kw = Component.kwFix(p.kw); if (p.journal) p.journal = Component.jrFix(p.journal); if (p.jrKeep) p.jrKeep = Component.jrKeepFix(p.jrKeep); if (p.bloom) p.bloom = Component.bFix(p.bloom); if (p.focus) p.focus = Component.fcFix(p.focus);
+          if (p.kw) p.kw = Component.kwFix(p.kw); if (p.journal) p.journal = Component.jrFix(p.journal); if (p.jrKeep) p.jrKeep = Component.jrKeepFix(p.jrKeep); if (p.bloom) p.bloom = Component.bFix(p.bloom); if (p.focus) p.focus = Component.fcFix(p.focus); if (p.notiz) p.notiz = Component.ntFix(p.notiz);
           this.syncApplying = true;
           await new Promise((res) => this.setState(p, res));
           this.syncApplying = false;
@@ -8158,11 +8215,14 @@ class Component extends DCLogic {
       const ids = (j) => { const r = new Set(); Object.values(j || {}).forEach((e) => (e && e.notes || []).forEach((n) => r.add(n.id))); return r; };
       const before = ids(ps.journal), after = ids(this.state.journal); dead = { ...dead };
       before.forEach((id) => { if (!after.has(id)) dead[id] = now; });
-      after.forEach((id) => { if (dead[id]) delete dead[id]; });
+      after.forEach((id) => { if (dead[id] > 0) dead[id] = -now; });
+    }
+    if (changed.includes('notiz')) {
+      const ids = (a) => new Set((a || []).map((x) => x.id)), before = ids(ps.notiz), after = ids(this.state.notiz); dead = { ...dead }; before.forEach((id) => { if (!after.has(id)) dead[id] = now; }); after.forEach((id) => { if (dead[id] > 0) dead[id] = -now; });
     }
     if (changed.includes('focus')) {
       const ids = (a) => new Set((a || []).map((x) => x.id)), before = ids(ps.focus), after = ids(this.state.focus); dead = { ...dead };
-      before.forEach((id) => { if (!after.has(id)) dead[id] = now; }); after.forEach((id) => { if (dead[id]) delete dead[id]; });
+      before.forEach((id) => { if (!after.has(id)) dead[id] = now; }); after.forEach((id) => { if (dead[id] > 0) dead[id] = -now; });
     }
     this.syncCfg = { ...this.syncCfg, mt, dead }; this.syncSaveMeta();
     clearTimeout(this.syncT); this.syncT = setTimeout(() => this.syncNow(), 2500);
@@ -8851,7 +8911,7 @@ ${order.map(([q, i]) => pad(q) + (i < n ? lily(q[0] + 1, q[1] - 1, q[2] / 24, co
   }
   droidStep() {
     const st = this.state, dl = Array.from(document.querySelectorAll('[role=dialog]')).filter((d) => d.getBoundingClientRect().height > 0), top = dl[dl.length - 1];
-    const KEYS = ['ab', 'fcOn', 'tr', 'bloomOpen', 'kwOpen', 'jrArch', 'jrWeek', 'breath', 'scan', 'food', 'sheet', 'slot'], flag = KEYS.some((k) => st[k]);
+    const KEYS = ['ntOn', 'ab', 'fcOn', 'tr', 'bloomOpen', 'kwOpen', 'jrArch', 'jrWeek', 'breath', 'scan', 'food', 'sheet', 'slot'], flag = KEYS.some((k) => st[k]);
     if (st.intro === 'in' && !top) { this.onKey({ key: 'Escape' }); return true; }
     // erste Seite der Einrichtung: nichts zu schließen, also beenden lassen
     const setup0 = top && !top.querySelector('.grabber') && Array.from(top.querySelectorAll('button')).some((x) => /^Überspringen$/.test(x.textContent.trim())) && !Array.from(top.querySelectorAll('button')).some((x) => /^Zurück$/.test(x.textContent.trim()));
@@ -9142,6 +9202,86 @@ ${Array.from({ length: 9 }, (_, i) => `<circle data-s="m${i}" r="${1 + (i % 3) *
     const round = b ? Math.min(12, Math.floor((b.now - b.start) / 14000) + 1) : 1;
     return { wzRef: this.szRef('wz'), wzTap: () => { this.wzPoke++; if (this.wzWant) this.wzWant.poke = this.wzPoke; }, lzRef: this.szRef('lz'), gzRef: this.szRef('gz', 30), lzDots: b ? Array.from({ length: 12 }, (_, i) => ({ c: t.acc, o: i < round - 1 ? 1 : i === round - 1 ? 0.65 : 0.22, w: i === round - 1 ? '16px' : '6px' })) : [] };
   }
+
+  // ===================== Notizen: Stichpunkte und Einkauf, zum Abhaken und Wegwerfen =====================
+  // Ein Punkt: { id, l: 'n' Notiz oder 'e' Einkauf, x: Text, d: abgehakt, at: angelegt, u: zuletzt geändert }
+  static ntFix(v) {
+    if (!Array.isArray(v)) return []; const seen = new Set();
+    return v.filter((n) => n && typeof n.x === 'string' && n.x.trim() && n.id && !seen.has(String(n.id)) && seen.add(String(n.id)))
+      .map((n) => ({ id: String(n.id), l: n.l === 'e' ? 'e' : 'n', x: n.x.trim().slice(0, 2000), d: n.d ? 1 : 0, at: +n.at || 0, u: +n.u || +n.at || 0 })).sort((a, b) => a.at - b.at).slice(-600);
+  }
+  // Zwei Geräte zusammenführen: je Punkt gilt die neuere Änderung, Gelöschtes bleibt gelöscht
+  static ntMerge(a, b, dead) {
+    const m = new Map(); [...Component.ntFix(a), ...Component.ntFix(b)].forEach((n) => { const o = m.get(n.id); if (!dead[n.id] && (!o || n.u > o.u || (n.u === o.u && JSON.stringify(n) > JSON.stringify(o)))) m.set(n.id, n); });
+    return Component.ntFix([...m.values()]);
+  }
+  static ntId() { return 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  // Einkauf: „Milch, Eier, Brot“ wird zu drei Punkten, „1,5 l Milch“ bleibt einer. Mehrere Zeilen werden immer getrennt.
+  static ntSplit(text, l) { return String(text || '').replace(/([^\d\s]),(?=\d)/g, (m, c) => (l === 'e' ? c + ', ' : m)).split(l === 'e' ? /\n|;|,\s+|,(?=[^\d\s])/ : /\n/).map((x) => x.replace(/^\s*(?:[-•*–]\s+)?/, '').replace(/[\s,]+$/, '')).filter(Boolean); }
+  ntList() { return this.state.ntTab === 'e' ? 'e' : 'n'; }
+  ntAdd(text) {
+    const l = this.ntList(), now = Date.now(), all = Component.ntFix(this.state.notiz), open = new Set(all.filter((n) => n.l === l && !n.d).map((n) => n.x.toLowerCase()));
+    const parts = Component.ntSplit(text, l), fresh = parts.filter((x) => { const k = x.toLowerCase(); if (l === 'e' && open.has(k)) return false; open.add(k); return true; });
+    if (!parts.length) return; if (!fresh.length) { this.setState({ ntDraft: '' }); this.showToast(parts.length > 1 ? 'Steht schon alles drauf' : 'Steht schon drauf'); return; }
+    // der erste Punkt steht oben: spätere Zeit = weiter oben
+    this.setState({ ntDraft: '', notiz: Component.ntFix(all.concat(fresh.map((x, i) => ({ id: Component.ntId(), l, x, d: 0, at: now + fresh.length - i, u: now })))) });
+    try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+  }
+  ntPut(id, patch) { this.setState((s) => ({ notiz: Component.ntFix((s.notiz || []).map((n) => (n.id === id ? { ...n, ...patch, u: Date.now() } : n))) })); }
+  ntToggle(n) {
+    this.ntPut(n.id, { d: n.d ? 0 : 1 }); if (n.d) return;
+    // kurz stehen lassen, damit man das Abhaken sieht, dann rutscht der Punkt zu „Erledigt“
+    this.setState((s) => ({ ntHold: { ...(s.ntHold || {}), [n.id]: 1 } })); this.ntRelease();
+  }
+  // Erst wenn eine Weile nichts abgehakt oder bearbeitet wird, rutscht alles zusammen nach unten: so verschiebt sich beim schnellen Abhaken nichts unter dem Finger
+  ntRelease() {
+    clearTimeout(this.ntHT); this.ntHT = setTimeout(() => { if (this.state.ntEdit) return this.ntRelease(); this.setState({ ntHold: {} }); }, 1400);
+  }
+  ntRemove(list, msg) {
+    const ids = new Set(list.map((n) => n.id)); if (!ids.size) return; this.setState((s) => ({ ntEdit: null, notiz: (s.notiz || []).filter((n) => !ids.has(n.id)) }));
+    // Rückgängig mit neuen Kennungen: die alten gelten beim Abgleich schon als gelöscht
+    this.showToast(msg, { label: 'Rückgängig', fn: () => { this.setState((s) => ({ notiz: Component.ntFix((s.notiz || []).concat(list.map((n) => ({ ...n, id: Component.ntId(), u: Date.now() })))) })); this.showToast('Wieder da'); } });
+  }
+  ntSave() {
+    const e = this.state.ntEdit; if (!e) return; const x = e.x.replace(/\s*\n\s*/g, ' ').trim(), n = (this.state.notiz || []).find((y) => y.id === e.id);
+    if (n && !x) return this.ntRemove([n], 'Gelöscht'); if (n && x !== n.x) this.ntPut(n.id, { x }); this.setState({ ntEdit: null });
+  }
+  ntOpen(ev) {
+    const el = ev && ev.currentTarget, st = document.getElementById('stage'); let at = '90% 10%';
+    if (el && st) { const q = el.getBoundingClientRect(), r = st.getBoundingClientRect(); at = Math.round(q.left + q.width / 2 - r.left) + 'px ' + Math.round(q.top + q.height / 2 - r.top) + 'px'; }
+    clearTimeout(this.ntT); const empty = !(this.state.notiz || []).some((n) => n.l === this.ntList());
+    this.setState({ ntOn: 'in', ntAt: at, ntDraft: this.state.ntDraft || '', ntEdit: null }, () => { if (empty) { const i = document.getElementById('nt-in'); if (i) i.focus({ preventScroll: true }); } });
+  }
+  ntClose() {
+    if (this.state.ntOn !== 'in') return;
+    // Angefangenes nicht verlieren
+    this.ntSave(); if ((this.state.ntDraft || '').trim()) this.ntAdd(this.state.ntDraft);
+    const a = document.activeElement; if (a && a.blur) a.blur(); this.setState({ ntOn: 'out' }); clearTimeout(this.ntT);
+    const calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; this.ntT = setTimeout(() => this.setState({ ntOn: null }, () => { const b = document.getElementById('nt-btn'); if (b) b.focus({ preventScroll: true }); }), calm ? 0 : 280);
+  }
+  notizVals(t) {
+    const st = this.state, all = Component.ntFix(st.notiz), l = this.ntList(), hold = st.ntHold || {}, ed = st.ntEdit, L = all.filter((n) => n.l === l).reverse(), openAll = all.filter((n) => !n.d).length, shop = l === 'e';
+    const row = (n) => ({
+      $k: n.id, text: n.x, on: !!n.d, off: !n.d, cls: 'nt-row' + (n.d ? ' nt-done' : '') + (Date.now() - n.at < 500 ? ' nt-new' : ''), checkAria: n.x + (n.d ? ', abgehakt. Wieder öffnen' : ', abhaken'), pressed: n.d ? 'true' : 'false', delAria: n.x + ' löschen', editAria: n.x + ' bearbeiten',
+      check: () => this.ntToggle(n), del: () => this.ntRemove([n], 'Gelöscht'),
+      isEdit: !!(ed && ed.id === n.id), isText: !(ed && ed.id === n.id), val: ed && ed.id === n.id ? ed.x : '',
+      edit: () => { this.ntSave(); this.setState({ ntEdit: { id: n.id, x: n.x } }, () => { const i = document.getElementById('nt-ed'); if (i) { i.focus({ preventScroll: true }); i.setSelectionRange(i.value.length, i.value.length); this.ntGrow(i); } }); },
+      onVal: (e) => { this.ntGrow(e.target); this.setState({ ntEdit: { id: n.id, x: e.target.value } }); }, onKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.ntSave(); } else if (e.key === 'Escape') { e.stopPropagation(); if (e.nativeEvent && e.nativeEvent.stopImmediatePropagation) e.nativeEvent.stopImmediatePropagation(); this.setState({ ntEdit: null }); } }, onBlur: () => this.ntSave()
+    });
+    const open = L.filter((n) => !n.d || hold[n.id]), done = L.filter((n) => n.d && !hold[n.id]).sort((a, b) => b.u - a.u), cnt = (k) => all.filter((n) => n.l === k && !n.d).length, draft = st.ntDraft || '';
+    const tab = (k, label) => { const on = l === k, c = cnt(k); return { label, count: c ? String(c) : '', has: c > 0, on: on ? 'true' : 'false', bg: on ? t.tile : 'transparent', fg: on ? t.accSoft : t.dInk, pick: () => { this.ntSave(); this.setState({ ntTab: k }); } }; };
+    return {
+      ntShow: !!st.ntOn, ntCls: 'nt-page' + (st.ntOn === 'out' ? ' nt-out' : ''), ntAt: st.ntAt || '90% 10%', ntOpen: (e) => this.ntOpen(e), ntClose: () => this.ntClose(),
+      ntBadge: openAll > 99 ? '99+' : String(openAll), ntHasBadge: openAll > 0, ntBtnAria: 'Notizen öffnen' + (openAll ? ', ' + openAll + ' offen' : ''),
+      ntTabs: [tab('n', 'Notizen'), tab('e', 'Einkauf')], ntDraft: draft, ntPh: shop ? 'Milch, Eier, Brot …' : 'Neue Notiz', ntInAria: shop ? 'Neuer Einkauf' : 'Neue Notiz',
+      onNtDraft: (e) => this.setState({ ntDraft: e.target.value }), ntKey: (e) => { if (e.key === 'Enter' && !(e.nativeEvent && e.nativeEvent.isComposing)) { e.preventDefault(); this.ntAdd(this.state.ntDraft); } },
+      ntPaste: (e) => { const x = e.clipboardData && e.clipboardData.getData('text'); if (x && /\n/.test(x.trim())) { e.preventDefault(); this.ntAdd((this.state.ntDraft || '') + x); } },
+      ntPlus: () => { this.ntAdd(this.state.ntDraft); const i = document.getElementById('nt-in'); if (i) i.focus({ preventScroll: true }); }, ntPlusOp: draft.trim() ? 1 : 0.4,
+      ntRows: open.map(row), ntDone: done.map(row), ntHasDone: done.length > 0, ntDoneLabel: 'Erledigt · ' + done.length, ntClear: () => this.ntRemove(done, done.length === 1 ? '1 Punkt gelöscht' : done.length + ' Punkte gelöscht'),
+      ntEmpty: !open.length, ntEmptyT: done.length ? (shop ? 'Alles im Korb.' : 'Alles erledigt.') : shop ? 'Noch nichts auf der Liste.' : 'Noch keine Notizen.', ntEmptyS: done.length ? '' : shop ? 'Schreib mehrere Sachen mit Komma, daraus werden einzelne Punkte.' : 'Kurz aufschreiben, abhaken, löschen.', ntEmptyHas: !done.length
+    };
+  }
+  ntGrow(e) { e.style.height = 'auto'; e.style.height = e.scrollHeight + 'px'; }
 
   renderVals() {
     const THEMES = {
@@ -9443,7 +9583,7 @@ ${Array.from({ length: 9 }, (_, i) => `<circle data-s="m${i}" r="${1 + (i % 3) *
       ...this.schoolVals(t),
       ...this.fitVals(t),
       ...this.sleepVals(t),
-      ...this.dateVals(), ...this.trainVals(t), ...this.hubVals(t), ...this.trInfoVals(t), ...this.setupVals(t), ...this.nowVals(t), ...this.journalVals(t), ...this.fokusVals(t), ...this.jahrVals(t), ...this.abendVals(t), ...this.bloomVals(t), ...this.bloomCardVals(t), ...this.dblVals(t), ...this.remVals(t), ...this.syncVals(t), ...this.axoVals(t), ...this.szVals(t),
+      ...this.dateVals(), ...this.trainVals(t), ...this.hubVals(t), ...this.trInfoVals(t), ...this.setupVals(t), ...this.nowVals(t), ...this.journalVals(t), ...this.fokusVals(t), ...this.jahrVals(t), ...this.abendVals(t), ...this.bloomVals(t), ...this.bloomCardVals(t), ...this.dblVals(t), ...this.remVals(t), ...this.syncVals(t), ...this.axoVals(t), ...this.szVals(t), ...this.notizVals(t),
       ...this.dayVals(t, M, count),
       mW: Component.paint(M, t.acc, 2.2),
       mW2: Component.paint(M, t.glow, 2.4),
